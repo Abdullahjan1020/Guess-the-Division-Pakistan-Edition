@@ -16,13 +16,11 @@ while len(guessed_divisions) < 30:
     answer_division = screen.textinput(title=f"{len(guessed_divisions)}/50 Divisions Correct", 
                                        prompt="What's another division name?").title()
     if answer_division == "Exit":
-        missing_divisions = []
-        for division in all_divisions:
-            if division not in guessed_divisions:
-                missing_divisions.append(division)
+        missing_divisions = [division for division in all_divisions if division not in guessed_divisions]
         new_data = pandas.DataFrame(missing_divisions)
         new_data.to_csv("Divisions_to_learn.csv")
         break
+
     if answer_division in all_divisions:
         guessed_divisions.append(answer_division) 
         t = turtle.Turtle()
